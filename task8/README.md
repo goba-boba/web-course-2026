@@ -1,16 +1,36 @@
-# React + Vite
+# Лабораторная работа №8 — Todo-list на React (Часть 1)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Переписывание логики Todo-list на React. Приложение разбито на компоненты, 
+состояние хранится в `App`, передача данных идёт через `props`. 
+Реализована фильтрация и сортировка задач.
 
-Currently, two official plugins are available:
+**Автор:** Лапунова Арина Сергеевна, группа 11
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Запуск
 
-## React Compiler
+Открой CMD в папке `task8` и выполни:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+    cd /d D:\web-course-2026\task8
+    npm install
+    npm run dev
 
-## Expanding the ESLint configuration
+Откройте в браузере адрес из терминала (обычно http://localhost:5173).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Структура
+
+- `src/App.jsx` — главный компонент, хранит состояние (tasks, filter, sortBy)
+- `src/components/TodoForm.jsx` — форма добавления (ввод, чекбокс статуса, кнопка)
+- `src/components/TodoList.jsx` — рендер списка задач
+- `src/components/TodoItem.jsx` — одна задача (чекбокс, текст, кнопка удаления)
+- `src/components/Filters.jsx` — кнопки фильтрации
+- `src/components/SortSelect.jsx` — выпадающий список сортировки
+- `src/components/Stats.jsx` — счётчики задач
+- `src/App.css` — стили
+
+## Выполнение требований
+
+1. **Разбиение на компоненты:** Использованы `App`, `TodoForm`, `TodoList`, `TodoItem`, `Filters`, `Stats` + `SortSelect`.
+2. **Состояние и props:** Задачи хранятся в `App` в `useState`, передаются через `props`. `TodoItem` не хранит состояние текста, а вызывает `onToggle` и `onDelete`.
+3. **Функционал:** Добавление (с выбором статуса), отметка выполнения, удаление, фильтрация.
+4. **Сортировка:** По алфавиту (А→Я, Я→А) и по дате (сначала новые/старые). Исходный массив не мутируется (`[...filteredTasks].sort()`).
+5. **Технические требования:** Только функциональные компоненты. `props` типизированы через JSDoc. При рендере используется `key={task.id}` (а не индекс).
