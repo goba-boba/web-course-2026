@@ -16,17 +16,70 @@ body {
     padding: 40px 20px;
     color: #1a3a6c;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 #root {
     width: 100%;
     display: flex;
     justify-content: center;
+    position: relative;
+    z-index: 1;
 }
 
+/* ========== ФОНОВЫЕ ЭМОДЗИ ========== */
+.floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0;
+    animation: floatUp 20s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.25;
+    }
+    90% {
+        opacity: 0.25;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Разные позиции, скорости и размеры для эмодзи */
+.floating-icon:nth-child(1)  { left: 5%;  animation-duration: 22s; animation-delay: 0s; font-size: 3rem; }
+.floating-icon:nth-child(2)  { left: 15%; animation-duration: 18s; animation-delay: 3s; }
+.floating-icon:nth-child(3)  { left: 25%; animation-duration: 25s; animation-delay: 1s; font-size: 4rem; }
+.floating-icon:nth-child(4)  { left: 35%; animation-duration: 16s; animation-delay: 5s; }
+.floating-icon:nth-child(5)  { left: 45%; animation-duration: 20s; animation-delay: 2s; font-size: 2rem; }
+.floating-icon:nth-child(6)  { left: 55%; animation-duration: 24s; animation-delay: 7s; }
+.floating-icon:nth-child(7)  { left: 65%; animation-duration: 19s; animation-delay: 4s; font-size: 3.5rem; }
+.floating-icon:nth-child(8)  { left: 75%; animation-duration: 21s; animation-delay: 6s; }
+.floating-icon:nth-child(9)  { left: 85%; animation-duration: 17s; animation-delay: 2s; font-size: 2.5rem; }
+.floating-icon:nth-child(10) { left: 95%; animation-duration: 23s; animation-delay: 8s; }
+.floating-icon:nth-child(11) { left: 10%; animation-duration: 26s; animation-delay: 9s; font-size: 3rem; }
+.floating-icon:nth-child(12) { left: 80%; animation-duration: 15s; animation-delay: 4s; }
+
+/* ========== ОСНОВНАЯ КАРТОЧКА (ТЕТРАДЬ) ========== */
 .app {
     background-color: #fbf8f0;
-    /* Клетка через CSS */
     background-image:
         linear-gradient(rgba(100, 140, 200, 0.25) 1px, transparent 1px),
         linear-gradient(90deg, rgba(100, 140, 200, 0.25) 1px, transparent 1px);
@@ -37,8 +90,8 @@ body {
     width: 100%;
     max-width: 560px;
     position: relative;
-    /* Красная линия слева, как в тетради */
     border-left: 3px solid transparent;
+    z-index: 1;
 }
 
 .app::before {
@@ -65,7 +118,7 @@ h1 {
     text-align: center;
 }
 
-/* ========== ВВОД ========== */
+/* ========== ФОРМА ДОБАВЛЕНИЯ ========== */
 .todo-form {
     display: flex;
     gap: 10px;
@@ -98,24 +151,6 @@ h1 {
     border-bottom-color: #e57373;
 }
 
-.todo-form__check {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-family: 'PT Sans', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: #1a3a6c;
-    cursor: pointer;
-}
-
-.todo-form__check input {
-    width: 18px;
-    height: 18px;
-    accent-color: #1a3a6c;
-    cursor: pointer;
-}
-
 .todo-form button {
     padding: 8px 18px;
     background: transparent;
@@ -139,7 +174,7 @@ h1 {
     transform: rotate(15deg);
 }
 
-/* ========== УПРАВЛЕНИЕ (ФИЛЬТРЫ И СОРТИРОВКА) ========== */
+/* ========== ФИЛЬТРЫ И СОРТИРОВКА ========== */
 .controls {
     display: flex;
     flex-direction: column;
@@ -215,7 +250,7 @@ h1 {
     cursor: pointer;
 }
 
-/* ========== СЧЁТЧИК ========== */
+/* ========== СТАТИСТИКА ========== */
 .stats {
     display: flex;
     justify-content: space-between;
@@ -229,7 +264,7 @@ h1 {
     padding-bottom: 10px;
 }
 
-/* ========== СПИСОК ========== */
+/* ========== СПИСОК ЗАДАЧ ========== */
 .todo-list {
     list-style: none;
     display: flex;
@@ -328,6 +363,7 @@ h1 {
     content: '✗';
 }
 
+/* ========== ПУСТОЙ СПИСОК ========== */
 .empty {
     text-align: center;
     padding: 30px;
@@ -336,6 +372,7 @@ h1 {
     font-size: 1.5rem;
 }
 
+/* ========== АДАПТИВ ========== */
 @media (max-width: 500px) {
     .app {
         padding: 25px 20px 25px 35px;
@@ -360,7 +397,7 @@ h1 {
     .sort-select {
         justify-content: flex-start;
     }
-    .task-item .delete-btn {
+    .todo-item .delete-btn {
         opacity: 1;
     }
 }

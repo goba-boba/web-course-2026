@@ -7,6 +7,7 @@ import Stats from './components/Stats.jsx';
 import './App.css';
 
 let nextId = 4;
+const STUDY_EMOJIS = ['📚', '📝', '🎓', '✏️', '💡', '📖', '💻', '🧠', '🧮', '📌', '📎', '🗂️'];
 
 function App() {
     const [tasks, setTasks] = useState([
@@ -18,25 +19,17 @@ function App() {
     const [filter, setFilter] = useState('all');
     const [sortBy, setSortBy] = useState('default');
 
-    // Теперь принимаем только текст, задача по умолчанию невыполненная
     const addTask = (text) => {
         const trimmed = text.trim();
         if (!trimmed) return;
         setTasks(prev => [
             ...prev,
-            { 
-                id: nextId++, 
-                text: trimmed, 
-                completed: false, 
-                createdAt: Date.now() 
-            }
+            { id: nextId++, text: trimmed, completed: false, createdAt: Date.now() }
         ]);
     };
 
     const toggleTask = (id) => {
-        setTasks(prev =>
-            prev.map(t => t.id === id ? { ...t, completed: !t.completed } : t)
-        );
+        setTasks(prev => prev.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
     };
 
     const deleteTask = (id) => {
@@ -49,7 +42,6 @@ function App() {
         return true;
     });
 
-    // Убрали 'ru' из localeCompare, теперь сортировка работает и для англ. слов
     const sortedTasks = [...filteredTasks].sort((a, b) => {
         switch (sortBy) {
             case 'alpha-asc': return a.text.localeCompare(b.text);
@@ -61,23 +53,32 @@ function App() {
     });
 
     return (
-        <div className="app">
-            <h1>Мои задачи</h1>
-            <TodoForm onAdd={addTask} />
-            
-            <div className="controls">
-                <Filters current={filter} onChange={setFilter} />
-                <SortSelect current={sortBy} onChange={setSortBy} />
+        <>
+            {/* Фоновые эмодзи */}
+            <div className="floating-bg">
+                {STUDY_EMOJIS.map((emoji, i) => (
+                    <span key={i} className="floating-icon">{emoji}</span>
+                ))}
             </div>
-            
-            <Stats tasks={tasks} />
-            
-            <TodoList
-                tasks={sortedTasks}
-                onToggle={toggleTask}
-                onDelete={deleteTask}
-            />
-        </div>
+
+            <div className="app">
+                <h1>Мои задачи</h1>
+                <TodoForm onAdd={addTask} />
+                
+                <div className="controls">
+                    <Filters current={filter} onChange={setFilter} />
+                    <SortSelect current={sortBy} onChange={setSortBy} />
+                </div>
+                
+                <Stats tasks={tasks} />
+                
+                <TodoList
+                    tasks={sortedTasks}
+                    onToggle={toggleTask}
+                    onDelete={deleteTask}
+                />
+            </div>
+        </>
     );
 }
 
