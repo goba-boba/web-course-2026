@@ -9,7 +9,6 @@ import './App.css';
 let nextId = 4;
 
 function App() {
-    // Начальное состояние с добавленным полем createdAt для сортировки по дате
     const [tasks, setTasks] = useState([
         { id: 1, text: 'Сделать лабу по React', completed: false, createdAt: Date.now() - 3000 },
         { id: 2, text: 'Прочитать документацию', completed: true, createdAt: Date.now() - 2000 },
@@ -19,7 +18,8 @@ function App() {
     const [filter, setFilter] = useState('all');
     const [sortBy, setSortBy] = useState('default');
 
-    const addTask = (text, isCompleted) => {
+    // Теперь принимаем только текст, задача по умолчанию невыполненная
+    const addTask = (text) => {
         const trimmed = text.trim();
         if (!trimmed) return;
         setTasks(prev => [
@@ -27,7 +27,7 @@ function App() {
             { 
                 id: nextId++, 
                 text: trimmed, 
-                completed: isCompleted, 
+                completed: false, 
                 createdAt: Date.now() 
             }
         ]);
@@ -43,18 +43,17 @@ function App() {
         setTasks(prev => prev.filter(t => t.id !== id));
     };
 
-    // 1. Фильтрация
     const filteredTasks = tasks.filter(t => {
         if (filter === 'active') return !t.completed;
         if (filter === 'completed') return t.completed;
         return true;
     });
 
-    // 2. Сортировка (не мутируем исходный массив, используем [...])
+    // Убрали 'ru' из localeCompare, теперь сортировка работает и для англ. слов
     const sortedTasks = [...filteredTasks].sort((a, b) => {
         switch (sortBy) {
-            case 'alpha-asc': return a.text.localeCompare(b.text, 'ru');
-            case 'alpha-desc': return b.text.localeCompare(a.text, 'ru');
+            case 'alpha-asc': return a.text.localeCompare(b.text);
+            case 'alpha-desc': return b.text.localeCompare(a.text);
             case 'date-desc': return b.createdAt - a.createdAt;
             case 'date-asc': return a.createdAt - b.createdAt;
             default: return 0;
