@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen-Money — Fullstack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+                <header class="header">
+            <h1>Zen-Money 💗</h1>
+            <button id="reset-data-btn" class="win-close-btn" title="Удалить все данные">✕</button>
+        </header>
+
+        <div class="summary">
+            <div class="summary__item summary__item--income">
+                <span class="summary__label">Доходы</span>
+                <span class="summary__value" id="total-income">0 ₽</span>
+            </div>
+            <div class="summary__item summary__item--expense">
+                <span class="summary__label">Расходы</span>
+                <span class="summary__value" id="total-expense">0 ₽</span>
+            </div>
+            <div class="summary__item summary__item--balance">
+                <span class="summary__label">Баланс</span>
+                <span class="summary__value" id="total-balance">0 ₽</span>
+            </div>
+        </div>
+        
+
+        <section class="form-section">
+            <h2>Новая операция</h2>
+            <form id="transaction-form" class="form">
+                <div class="form__row">
+                    <label>
+                        Сумма
+                        <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required>
+                    </label>
+                    <label>
+                        Категория
+                        <select id="category" required></select>
+                    </label>
+                </div>
+                <div class="form__row">
+                    <label>
+                        Дата
+                        <input type="date" id="date" required>
+                    </label>
+                    <label>
+                        Комментарий
+                        <input type="text" id="comment" placeholder="Необязательно">
+                    </label>
+                </div>
+                <p id="form-error" class="form__error hidden"></p>
+                <button type="submit" class="btn btn--primary">Добавить</button>
+            </form>
+        </section>
+
+
+                <!-- НОВАЯ СЕКЦИЯ: Создание категории -->
+        <section class="category-section">
+            <h2>Добавить свою категорию</h2>
+            <form id="category-form" class="form" style="display: flex; flex-direction: row; gap: 15px; align-items: flex-end;">
+                <label style="flex: 1;">
+                    Название
+                    <input type="text" id="new-category-name" placeholder="Например: Кафе, Такси" required>
+                </label>
+                <label>
+                    Тип
+                    <select id="new-category-type">
+                        <option value="expense">Расход</option>
+                        <option value="income">Доход</option>
+                    </select>
+                </label>
+                <button type="submit" class="btn btn--primary">Создать</button>
+            </form>
+            <p id="category-error" class="form__error hidden" style="margin-top: 10px;"></p>
+        </section>
+
+        <section class="filters-section">
+            <h2>Фильтры</h2>
+            <div class="filters">
+                <label>
+                    Тип
+                    <select id="filter-type">
+                        <option value="">Все</option>
+                        <option value="income">Доходы</option>
+                        <option value="expense">Расходы</option>
+                    </select>
+                </label>
+                <label>
+                    Категория
+                    <select id="filter-category">
+                        <option value="">Все</option>
+                    </select>
+                </label>
+                <label>
+                    С
+                    <input type="date" id="filter-from">
+                </label>
+                <label>
+                    По
+                    <input type="date" id="filter-to">
+                </label>
+            </div>
+            <button id="reset-filters" class="btn btn--ghost">Сбросить фильтры</button>
+        </section>
+
+        <section class="transactions-section">
+            <h2>История операций</h2>
+            <div id="loader" class="loader hidden">Загрузка...</div>
+            <p id="empty-message" class="empty-message hidden">Пока нет ни одной операции 💭</p>
+            <ul id="transactions-list" class="transactions"></ul>
+        </section>
+    </div>
+        <!-- Всплывающее окно при клике на Пуск -->
+    <div class="win95-dialog hidden" id="start-dialog">
+        <div class="win95-dialog__title">
+            <span>Сообщение</span>
+            <button class="win95-dialog__close" id="dialog-close">✕</button>
+        </div>
+        <div class="win95-dialog__content">
+            <p>Тут ничего нет 🐵</p>
+            <button class="btn" id="dialog-ok" style="margin-top: 15px; width: 100px;">OK</button>
+        </div>
+    </div>
+
+    <!-- Панель задач Windows 95 -->
+    <div class="taskbar">
+        <!-- ... (твой код панели задач) ... -->
+    <!-- Панель задач Windows 95 -->
+    <div class="taskbar">
+        <button class="start-btn">
+            <span class="win-logo">⊞</span> Пуск
+        </button>
+        <div class="taskbar-divider"></div>
+        <div class="taskbar-clock" id="taskbar-clock"></div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
