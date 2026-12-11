@@ -1,0 +1,436 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #050810;
+    /* Космическая сетка на фоне */
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.1), transparent 50%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    background-attachment: fixed;
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.app {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 12px;
+    box-shadow: 
+        0 0 20px rgba(0, 243, 255, 0.1),
+        inset 0 0 30px rgba(0, 243, 255, 0.05);
+    overflow: hidden;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 2px solid rgba(0, 243, 255, 0.2);
+    background: linear-gradient(90deg, rgba(0,243,255,0.05) 0%, transparent 100%);
+}
+
+.header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    color: #00f3ff;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav {
+    display: flex;
+    gap: 15px;
+}
+
+.nav a {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #00f3ff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid #00f3ff;
+    border-radius: 4px;
+    background: transparent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.nav a:hover {
+    background: rgba(0, 243, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4), inset 0 0 15px rgba(0, 243, 255, 0.2);
+    text-shadow: 0 0 5px #fff;
+}
+
+.main-content {
+    padding: 30px;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ========== СВОДКА ========== */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.summary__item {
+    background: rgba(0, 243, 255, 0.03);
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.summary__item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: #00f3ff;
+    box-shadow: 0 0 10px #00f3ff;
+}
+
+.summary__label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.summary__value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.summary__item--income::before { background: #00ff66; box-shadow: 0 0 10px #00ff66; }
+.summary__item--income .summary__value { color: #00ff66; text-shadow: 0 0 8px rgba(0,255,102,0.4); }
+
+.summary__item--expense::before { background: #ff0055; box-shadow: 0 0 10px #ff0055; }
+.summary__item--expense .summary__value { color: #ff0055; text-shadow: 0 0 8px rgba(255,0,85,0.4); }
+
+.summary__item--balance::before { background: #00f3ff; box-shadow: 0 0 10px #00f3ff; }
+.summary__item--balance .summary__value { color: #00f3ff; text-shadow: 0 0 8px rgba(0,243,255,0.4); }
+
+/* ========== ФИЛЬТРЫ ========== */
+.filters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 6px;
+    color: #00f3ff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+    background: rgba(0, 243, 255, 0.05);
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+select option {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* ========== СПИСОК ОПЕРАЦИЙ ========== */
+.transactions {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.transaction:hover {
+    background: rgba(0, 243, 255, 0.05);
+    border-color: rgba(0, 243, 255, 0.3);
+    border-left-color: #00f3ff;
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+}
+
+.tx-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tx-category {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.tx-date {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.tx-amount {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.tx-amount--income { color: #00ff66; }
+.tx-amount--expense { color: #ff0055; }
+
+/* ========== ФОРМА ========== */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ========== КНОПКИ ========== */
+.btn {
+    font-family: 'Orbitron', sans-serif;
+    background: transparent;
+    color: #00f3ff;
+    border: 1px solid #00f3ff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.1), 0 0 10px rgba(0, 243, 255, 0.1);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:hover {
+    background: rgba(0, 243, 255, 0.15);
+    box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.3), 0 0 20px rgba(0, 243, 255, 0.4);
+    text-shadow: 0 0 8px #fff;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.error {
+    color: #ff0055;
+    background: rgba(255, 0, 85, 0.1);
+    border: 1px solid #ff0055;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+/* Страница деталей */
+.detail-card {
+    background: rgba(0, 243, 255, 0.03);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 30px rgba(0, 243, 255, 0.05);
+}
+
+.detail-card p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.detail-card strong {
+    color: #00f3ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: inline-block;
+    width: 150px;
+}
+/* =========================================
+   ЛЕТАЮЩИЕ СМАЙЛИКИ НА ФОНЕ
+   ========================================= */
+.floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1; /* Прячем за основной контент */
+    overflow: hidden;
+}
+
+.floating-icon {
+    position: absolute;
+    font-size: 2.5rem;
+    opacity: 0;
+    animation: floatUp 20s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.3)); /* Легкое свечение */
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.4; /* Прозрачность на фоне */
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Настраиваем скорость и позицию для каждого смайлика */
+.floating-icon:nth-child(1) { left: 5%;  animation-duration: 18s; animation-delay: 0s; font-size: 3rem; }
+.floating-icon:nth-child(2) { left: 20%; animation-duration: 22s; animation-delay: 3s; font-size: 2rem; }
+.floating-icon:nth-child(3) { left: 35%; animation-duration: 25s; animation-delay: 1s; font-size: 4rem; }
+.floating-icon:nth-child(4) { left: 50%; animation-duration: 16s; animation-delay: 5s; font-size: 2.5rem; }
+.floating-icon:nth-child(5) { left: 65%; animation-duration: 20s; animation-delay: 2s; font-size: 3rem; }
+.floating-icon:nth-child(6) { left: 80%; animation-duration: 24s; animation-delay: 7s; font-size: 2rem; }
+.floating-icon:nth-child(7) { left: 90%; animation-duration: 19s; animation-delay: 4s; font-size: 3.5rem; }
+.floating-icon:nth-child(8) { left: 15%; animation-duration: 21s; animation-delay: 6s; font-size: 2.5rem; }
+
+/* Активная кнопка навигации */
+.nav a.active {
+    background: rgba(0, 243, 255, 0.3);
+    box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.5), 0 0 15px rgba(0, 243, 255, 0.4);
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* =========================================
+   СТИЛИЗАЦИЯ КАЛЕНДАРЯ (INPUT TYPE="DATE")
+   ========================================= */
+
+input[type="date"] {
+    /* Делаем шрифт внутри поля неоновым и в стиле Rajdhani */
+    font-family: 'Rajdhani', sans-serif;
+    color: #00f3ff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    /* Убираем стандартную иконку и ставим свою (опционально) */
+    position: relative;
+}
+
+/* Перекрашиваем стандартную иконку календаря в неоново-голубой цвет */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    /* Магия фильтров: инвертируем черный в белый, а затем тонируем в голубой */
+    filter: invert(74%) sepia(85%) saturate(1835%) hue-rotate(140deg) brightness(101%) contrast(101%);
+    opacity: 0.7;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Стилизация текста внутри (в некоторых браузерах) */
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+    color: #00f3ff;
+    padding: 0 2px;
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+}
+
+/* При фокусе убираем стандартную синюю обводку браузера */
+input[type="date"]:focus {
+    outline: none;
+    border-color: #00f3ff;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
