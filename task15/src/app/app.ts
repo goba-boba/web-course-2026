@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { TodoService, Task } from './todo.service';
+import { GameService } from './game.service';
 
 @Component({
   selector: 'app-root',
@@ -11,49 +11,44 @@ import { TodoService, Task } from './todo.service';
   styleUrl: './app.css'
 })
 export class App {
-  newTaskText = '';
-  filter: 'all' | 'active' | 'completed' = 'all';
-  sortBy: 'default' | 'alpha-asc' | 'alpha-desc' | 'date-desc' | 'date-asc' = 'default';
+  guess: string = '';
+  attempts: number = 0;
+  history: { guess: string, bulls: number, cows: number }[] = [];
+  errorMsg: string = '';
+  isGameOver: boolean = false;
 
-  constructor(public todoService: TodoService) {}
+  // Внедрение зависимости (DI) через конструктор
+  constructor(private gameService: GameService) {
+    this.startNewGame();
+  }
 
-  addTask(): void {
-    if (this.newTaskText.trim()) {
-      this.todoService.add(this.newTaskText);
-      this.newTaskText = '';
+  startNewGame() {
+    this.gameService.generateSecret();
+    this.guess = '';
+    this.attempts = 0;
+    this.history = [];
+    this.errorMsg = '';
+    this.isGameOver = false;
+  }
+
+  checkGuess() {
+    if (this.isGameOver) return;
+
+    const error = this.gameService.validateInput(this.guess);
+    if (error) {
+      this.errorMsg = error;
+      return;
     }
-  }
 
-  toggleTask(id: number): void {
-    this.todoService.toggle(id);
-  }
+    this.errorMsg = '';
+    this.attempts++;
+    const result = this.gameService.countBullsAndCows(this.guess);
+    
+    this.history.push({ guess: this.guess, bulls: result.bulls, cows: result.cows });
+    this.guess = '';
 
-  deleteTask(id: number): void {
-    this.todoService.delete(id);
-  }
-
-  setFilter(f: 'all' | 'active' | 'completed'): void {
-    this.filter = f;
-  }
-
-  setSort(value: string): void {
-    this.sortBy = value as typeof this.sortBy;
-  }
-
-  get filteredTasks(): Task[] {
-    const filtered = this.todoService.getFiltered(this.filter);
-    return this.todoService.sort(filtered, this.sortBy);
-  }
-
-  get total(): number {
-    return this.todoService.tasks.length;
-  }
-
-  get completedCount(): number {
-    return this.todoService.tasks.filter(t => t.completed).length;
-  }
-
-  get remainingCount(): number {
-    return this.total - this.completedCount;
+    if (result.bulls === 4) {
+      this.isGameOver = true;
+    }
   }
 }
