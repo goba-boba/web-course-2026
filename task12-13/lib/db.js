@@ -1,11 +1,19 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 
-const dbPath = path.join(process.cwd(), 'database.sqlite');
+// Проверяем, запущены ли мы на Vercel (там файловая система только для чтения)
+// Если да — пишем базу во временную папку /tmp.
+// Если локально — создаем файл прямо в папке проекта.
+const isVercel = process.env.VERCEL === '1';
+const dbPath = isVercel 
+    ? path.join('/tmp', 'database.sqlite') 
+    : path.join(process.cwd(), 'database.sqlite');
+
 const db = new Database(dbPath);
 
 db.pragma('foreign_keys = ON');
 
+// Создание таблиц
 db.exec(`
   CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -23,6 +31,7 @@ db.exec(`
   );
 `);
 
+// Добавление стартовых категорий, если база пуста
 const countCategories = db.prepare('SELECT COUNT(*) AS count FROM categories').get();
 if (countCategories.count === 0) {
     const insertCategory = db.prepare('INSERT INTO categories (name, type) VALUES (?, ?)');
