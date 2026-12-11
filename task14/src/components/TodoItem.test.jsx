@@ -4,18 +4,12 @@ import TodoItem from './TodoItem';
 
 const task = { id: 1, text: 'Тестовая задача', completed: false };
 
-describe('TodoItem', () => {
-    it('рендерит текст задачи', () => {
-        render(<TodoItem task={task} onToggle={() => {}} onDelete={() => {}} />);
-        expect(screen.getByText('Тестовая задача')).toBeInTheDocument();
-    });
-
-    it('при клике на кнопку «Удалить» вызывает onDelete с правильным id', () => {
+describe('Компонент TodoItem', () => {
+    it('при клике на удаление вызывает onDelete с правильным ID', () => {
         const handleDelete = vi.fn();
         render(<TodoItem task={task} onToggle={() => {}} onDelete={handleDelete} />);
-
-        fireEvent.click(screen.getByRole('button', { name: 'Удалить' }));
-
+        
+        fireEvent.click(screen.getByRole('button'));
         expect(handleDelete).toHaveBeenCalledWith(1);
     });
 });

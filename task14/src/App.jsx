@@ -1,85 +1,88 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import TodoForm from './components/TodoForm.jsx';
 import TodoList from './components/TodoList.jsx';
 import Filters from './components/Filters.jsx';
 import SortSelect from './components/SortSelect.jsx';
 import Stats from './components/Stats.jsx';
-import { filterTasks, sortTasks } from './utils/todos.js';
+import { filterTasks, sortTasks } from './utils/todoLogic.js'; // <-- Наш новый импорт
+import './App.css';
 
 const STORAGE_KEY = 'react-todo-tasks';
-
-const FLOATING_EMOJIS = ['⚡', '🌩️', '💥', '✨', '🔥', '⛈️', '💫', '🌟', '⚡', '🌪️', '☄️', '🌈', '⚡', '💥', '✨'];
+let nextId = 4;
 
 function App() {
-    const [tasks, setTasks] = useState([]);
-    const [filter, setFilter] = useState('all');
-    const [sortBy, setSortBy] = useState('default');
-    const loadedRef = useRef(false);
-
-    useEffect(() => {
+    // Инициализация состояния из localStorage
+    const [tasks, setTasks] = useState(() => {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
             try {
-                const parsed = JSON.parse(saved);
-                if (Array.isArray(parsed)) setTasks(parsed);
+                return JSON.parse(saved);
             } catch (e) {
-                console.warn('Не удалось загрузить задачи');
+                console.error('Ошибка чтения localStorage', e);
             }
         }
-        loadedRef.current = true;
-    }, []);
+        return [
+            { id: 1, text: 'Сделать лабу по React', completed: false, createdAt: Date.now() - 3000 },
+            { id: 2, text: 'Прочитать документацию', completed: true, createdAt: Date.now() - 2000 },
+            { id: 3, text: 'Выпить кофе', completed: false, createdAt: Date.now() - 1000 }
+        ];
+    });
 
+    const [filter, setFilter] = useState('all');
+    const [sortBy, setSortBy] = useState('default');
+
+    // Сохранение в localStorage при каждом изменении списка задач
     useEffect(() => {
-        if (loadedRef.current) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     }, [tasks]);
 
-    const addTask = (text) => {
+    // Мемоизация функций (для оптимизации)
+    const addTask = useCallback((text) => {
         const trimmed = text.trim();
         if (!trimmed) return;
-        setTasks(prev => {
-            const nextId = prev.length ? Math.max(...prev.map(t => t.id)) + 1 : 1;
-            return [...prev, {
-                id: nextId,
-                text: trimmed,
-                completed: false,
-                createdAt: Date.now()
-            }];
-        });
-    };
+        setTasks(prev => [
+            ...prev,
+            { id: nextId++, text: trimmed, completed: false, createdAt: Date.now() }
+        ]);
+    }, []);
 
-    const toggleTask = (id) => {
-        setTasks(prev => prev.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
-    };
+    const toggleTask = useCallback((id) => {
+        setTasks(prev => prev.map(t => 
+            t.id === id ? { ...t, completed: !t.completed } : t
+        ));
+    }, []);
 
-    const deleteTask = (id) => {
+    const deleteTask = useCallback((id) => {
         setTasks(prev => prev.filter(t => t.id !== id));
-    };
+    }, []);
 
-    const filtered = filterTasks(tasks, filter);
-    const sorted = sortTasks(filtered, sortBy);
+    // Используем вынесенные функции логики (мемоизированные)
+    const filteredTasks = useMemo(() => {
+        return filterTasks(tasks, filter);
+    }, [tasks, filter]);
+
+    const sortedTasks = useMemo(() => {
+        return sortTasks(filteredTasks, sortBy);
+    }, [filteredTasks, sortBy]);
 
     return (
-        <>
-            {FLOATING_EMOJIS.map((emoji, i) => (
-                <span key={i} className="floating-emoji">{emoji}</span>
-            ))}
-            <div className="app">
-                <h1>Мои задачи ⚡</h1>
-                <TodoForm onAdd={addTask} />
-                <div className="controls">
-                    <Filters current={filter} onChange={setFilter} />
-                    <SortSelect current={sortBy} onChange={setSortBy} />
-                </div>
-                <Stats tasks={tasks} />
-                <TodoList
-                    tasks={sorted}
-                    onToggle={toggleTask}
-                    onDelete={deleteTask}
-                />
+        <div className="app">
+            <h1>Мои задачи</h1>
+            <TodoForm onAdd={addTask} />
+            
+            <div className="controls">
+                <Filters current={filter} onChange={setFilter} />
+                <SortSelect current={sortBy} onChange={setSortBy} />
             </div>
-        </>
+            
+            <Stats tasks={tasks} />
+            
+            <TodoList
+                tasks={sortedTasks}
+                onToggle={toggleTask}
+                onDelete={deleteTask}
+            />
+        </div>
     );
 }
 

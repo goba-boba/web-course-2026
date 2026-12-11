@@ -1,3 +1,5 @@
+import React from 'react';
+
 /**
  * @param {{
  *   task: { id: number, text: string, completed: boolean },
@@ -5,7 +7,10 @@
  *   onDelete: (id: number) => void
  * }} props
  */
-function TodoItem({ task, onToggle, onDelete }) {
+const TodoItem = React.memo(function TodoItem({ task, onToggle, onDelete }) {
+    // Для наглядности в консоли можно раскомментировать строку ниже:
+    // console.log('Рендер задачи:', task.text);
+    
     return (
         <li className={task.completed ? 'todo-item completed' : 'todo-item'}>
             <input
@@ -18,10 +23,9 @@ function TodoItem({ task, onToggle, onDelete }) {
                 className="delete-btn"
                 onClick={() => onDelete(task.id)}
             >
-                Удалить
             </button>
         </li>
     );
-}
+});
 
 export default TodoItem;

@@ -21,7 +21,7 @@ function TodoForm({ onAdd }) {
                 onChange={(e) => setValue(e.target.value)}
                 placeholder="Что нужно сделать?"
             />
-            <button type="submit">Добавить</button>
+            <button type="submit" title="Добавить">✎</button>
         </form>
     );
 }
